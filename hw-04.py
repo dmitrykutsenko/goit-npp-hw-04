@@ -91,4 +91,19 @@ dist_cityblock = cdist(df_scaled, df_scaled, metric='cityblock')
 # dist_cityblock[:5, :5]
 
 
-np.allclose(np.diag(dist_euclidean), 0)
+# 8. Візуалізація через функцію heatmap з бібліотеки seaborn  
+plt.figure(figsize=(10, 8))
+sns.heatmap(dist_manhattan, cmap='magma')
+plt.title("Manhattan (Cityblock) Distance Matrix")
+plt.show()
+
+plt.figure(figsize=(10, 8))
+sns.heatmap(dist_cosine, cmap='coolwarm')
+plt.title("Cosine Distance Matrix")
+plt.show()
+
+plt.figure(figsize=(10, 8))
+sns.heatmap(dist_euclidean, cmap='viridis')
+plt.title("Euclidean Distance Matrix")
+plt.show()
+
